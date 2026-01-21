@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jamaln77app - إدارة حسابات وساعات العمل الإضافي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="login-container">
+                <h1>تسجيل الدخول</h1>
+                <form id="login-form">
+                    <input type="password" id="password" placeholder="كلمة المرور" required>
+                    <button type="submit">دخول</button>
+                </form>
+                <p id="login-error" class="error"></p>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="main-app" class="hidden">
+            <!-- Sidebar -->
+            <nav id="sidebar">
+                <div class="sidebar-header">
+                    <h2>jamaln77app</h2>
+                </div>
+                <ul class="sidebar-menu">
+                    <li><a href="#" data-page="dashboard">لوحة المعلومات</a></li>
+                    <li><a href="#" data-page="overtime">ساعات العمل الإضافي</a></li>
+                    <li><a href="#" data-page="accounts">إدارة الحسابات</a></li>
+                    <li><a href="#" data-page="debts">الديون والمدفوعات</a></li>
+                    <li><a href="#" data-page="reports">التقارير</a></li>
+                    <li><a href="#" data-page="settings">الإعدادات</a></li>
+                </ul>
+                <button id="logout-btn">تسجيل الخروج</button>
+            </nav>
+
+            <!-- Main Content -->
+            <main id="main-content">
+                <!-- Dashboard -->
+                <section id="dashboard" class="page active">
+                    <h1>لوحة المعلومات</h1>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>إجمالي ساعات العمل الإضافي اليوم</h3>
+                            <p id="daily-overtime">٠</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>إجمالي الرصيد</h3>
+                            <p id="total-balance">٠ ريال</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>إجمالي الساعات الشهرية</h3>
+                            <p id="monthly-hours">٠</p>
+                        </div>
+                    </div>
+                    <!-- Add charts and alerts here -->
+                </section>
+
+                <!-- Overtime -->
+                <section id="overtime" class="page">
+                    <h1>ساعات العمل الإضافي</h1>
+                    <button id="add-overtime-btn">إضافة ساعة عمل إضافي</button>
+                    <div id="overtime-list"></div>
+                </section>
+
+                <!-- Accounts -->
+                <section id="accounts" class="page">
+                    <h1>إدارة الحسابات</h1>
+                    <button id="add-account-btn">إضافة حساب</button>
+                    <div id="accounts-list"></div>
+                </section>
+
+                <!-- Debts -->
+                <section id="debts" class="page">
+                    <h1>الديون والمدفوعات</h1>
+                    <div id="debtors-list"></div>
+                    <div id="creditors-list"></div>
+                    <button id="add-payment-btn">إضافة دفعة</button>
+                    <div id="payments-list"></div>
+                </section>
+
+                <!-- Reports -->
+                <section id="reports" class="page">
+                    <h1>التقارير</h1>
+                    <button onclick="generateOvertimeReport()">تقرير الساعات الإضافية</button>
+                    <button onclick="generateAccountsReport()">تقرير الحسابات</button>
+                    <button onclick="generateDebtsReport()">تقرير الديون</button>
+                    <div id="report-content"></div>
+                </section>
+
+                <!-- Settings -->
+                <section id="settings" class="page">
+                    <h1>الإعدادات</h1>
+                    <form id="settings-form">
+                        <input type="text" id="company-name" placeholder="اسم الشركة">
+                        <input type="number" id="tax-rate" placeholder="نسبة الضريبة" step="0.01">
+                        <select id="theme">
+                            <option value="light">فاتح</option>
+                            <option value="dark">مظلم</option>
+                        </select>
+                        <button type="submit">حفظ الإعدادات</button>
+                    </form>
+                    <h2>تغيير كلمة المرور</h2>
+                    <form id="password-form">
+                        <input type="password" id="current-password" placeholder="كلمة المرور الحالية" required>
+                        <input type="password" id="new-password" placeholder="كلمة المرور الجديدة" required>
+                        <button type="submit">تغيير</button>
+                    </form>
+                    <h2>النسخ الاحتياطي</h2>
+                    <button onclick="exportData()">تصدير البيانات</button>
+                    <input type="file" id="import-file" accept=".json">
+                    <button onclick="importData()">استيراد البيانات</button>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="database.js"></script>
+    <script src="main.js"></script>
+    <script src="app.js"></script>
+    <script src="dashboard.js"></script>
+    <script src="Overtime.js"></script>
+    <script src="Accounts.js"></script>
+    <script src="reports.js"></script>
+</body>
+</html>
